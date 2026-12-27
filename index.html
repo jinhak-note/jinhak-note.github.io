@@ -15,7 +15,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
 /* 아이콘으로 열면(?go=1) 바로 우리 페이지로. 뒤로 돌아왔을 때는 다시 튕기지 않고 '열기' 단추를 보여줘요 */
-var LIVE='https://script.google.com/macros/s/AKfycbxbchPbeHxDyCSE730PSuOwYnL5rMW4qRFHHtn5SHryYGQ2FsTrX-8-fYoDlKznmus/exec';
+var LIVE='https://script.google.com/macros/s/AKfycbxbchPbeHxDyCSE730PSuOwYnL5rMW4qRFHHtn5SHryYGQ2FsTrX-8-fYoDlKznmus/exec', DP=null, onDP=null;
+addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); DP=e; if(onDP) onDP(); });
 (function(){
   if(!/[?&]go=1(&|$)/.test(location.search)) return;
   var k='went', seen=null, t=Date.now();
@@ -54,22 +55,26 @@ svg.i{width:22px;height:22px;vertical-align:-5px}
 <main>
 <header><img src="icon-192.png" alt=""><h1>진학 노트</h1><p id="sub">홈 화면에 아이콘을 만들어 앱처럼 열어요.</p></header>
 
+<section class="card" id="toc" hidden><h2>크롬으로 설치해 주세요</h2><ol style="margin-bottom:14px"><li>아래 <b>크롬으로 열기</b>를 눌러요.</li><li>크롬에서 같은 화면이 열리면 <b>설치</b>를 눌러요.</li><li>휴대폰이 물어보면 <b>설치</b>를 한 번 더 눌러요.</li></ol><a class="go pri" id="tocB" href="intent://jinhak-note.github.io/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fjinhak-note.github.io%2F%3Fnc%3D1;end">크롬으로 열기</a><p class="n">안 열리면 크롬 앱을 열고 주소창에 <b style="white-space:nowrap">jinhak-note.github.io</b> 를 적어 주세요.</p><details><summary>크롬이 없어요</summary><p class="n">삼성 인터넷에서도 만들 수 있어요. 아이콘에 작은 표시가 붙는 것만 달라요.</p><ol><li>화면 아래 <span class="k">≡</span> 를 눌러요.</li><li><span class="k">현재 페이지 추가</span> 를 눌러요.</li><li><span class="k">홈 화면</span> 을 고르고 <span class="k">추가</span> 를 눌러요.</li></ol></details></section>
+
 <section class="card" id="inapp" hidden><h2>먼저 브라우저로 열어 주세요</h2><p style="margin:0">지금은 카카오톡 같은 앱 안의 화면이라 아이콘을 만들 수 없어요. 화면의 <b>⋮</b> 나 <b>공유 단추</b>에서 <b>다른 브라우저로 열기</b>를 누르거나, 주소를 복사해 브라우저에 붙여 넣어 주세요.</p><p style="margin:14px 0 0"><button type="button" id="copy">이 주소 복사하기</button></p><p class="n" id="copied" role="status"></p></section>
 
 <section class="card" id="done" hidden><h2>설치했어요</h2><p style="margin:0">홈 화면에서 <b>진학 노트</b> 아이콘을 찾아 눌러 보세요. 만들어지는 데 몇 초 걸릴 수 있어요.</p></section>
 
 <section class="card" id="and" hidden>
-  <div id="one" hidden><h2>한 번에 설치하기</h2><button type="button" class="pri" id="ins">설치</button><p class="n">단추가 안 되면 아래 방법으로 해 주세요.</p></div>
+  <div id="one" hidden><h2>한 번에 설치하기</h2><button type="button" class="pri" id="ins">설치</button><p class="n">휴대폰이 물어보면 <b>설치</b>를 한 번 더 눌러 주세요. 1분쯤 뒤 홈 화면이나 앱 목록에 <b>진학 노트</b> 아이콘이 생겨요.</p></div>
+  <p class="n" id="wait" style="margin:0 0 12px" hidden>설치 단추를 준비하고 있어요…</p>
   <h2 id="andH">직접 추가하기</h2>
   <div id="sam"><b>삼성 인터넷</b><ol><li>화면 아래 <span class="k">≡</span> 를 눌러요.</li><li><span class="k">현재 페이지 추가</span> 를 눌러요.</li><li><span class="k">홈 화면</span> 을 고르고 <span class="k">추가</span> 를 눌러요.</li></ol></div>
   <div id="chr" style="margin-top:14px"><b>크롬</b><ol><li>오른쪽 위 <span class="k">⋮</span> 를 눌러요.</li><li><span class="k">홈 화면에 추가</span> 를 눌러요.</li><li><span class="k">설치</span> 를 눌러요. ‘바로가기 만들기’가 같이 나오면 <b>설치</b>를 고르세요.</li></ol></div>
-  <p class="n">이미 설치했다면 설치 단추가 안 나와요. 홈 화면을 먼저 확인해 보세요.</p>
+  <p class="n">아이콘이 안 보이면 1분쯤 기다렸다가 앱 목록에서 <b>진학 노트</b>를 찾아보세요. 이미 설치했다면 설치 단추가 안 나와요.</p>
 </section>
 
 <section class="card" id="ios" hidden><h2>아이폰·아이패드</h2><ol>
   <li><b>사파리</b>에서 <b>공유 단추</b> <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="네모에서 화살표가 위로 나온 모양"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> 를 눌러요. 안 보이면 <span class="k">⋯</span> 안에 있어요.</li>
   <li>아래로 내려서 <span class="k">홈 화면에 추가</span> 를 눌러요.</li>
-  <li>이름을 확인하고 <span class="k">추가</span> 를 눌러요.</li></ol></section>
+  <li>이름을 확인하고 오른쪽 위 <span class="k">추가</span> 를 눌러요.</li>
+  <li>홈 화면에서 <b>진학 노트</b> 아이콘을 눌러 열어요.</li></ol></section>
 
 <section class="card" id="pc" hidden><h2>휴대폰이나 패드에서 열어 주세요</h2><p style="margin:0">아이콘 만들기는 휴대폰과 패드에서 할 수 있어요. 컴퓨터에서는 아래 단추로 바로 여세요.</p></section>
 
@@ -81,23 +86,25 @@ svg.i{width:22px;height:22px;vertical-align:-5px}
 </main>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i);}, u=navigator.userAgent||'', dp=null;
+  var $=function(i){return document.getElementById(i);}, u=navigator.userAgent||'';
   var ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1), and=/Android/i.test(u);
   var app=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(|Line\/|DaumApps|everytimeApp|; wv\)/i.test(u);
   var dev=ios?'ios':and?'and':'pc';
   function show(d){
-    ['and','ios','pc'].forEach(function(x){ $(x).hidden=app||x!==d; });
+    ['and','ios','pc','toc'].forEach(function(x){ $(x).hidden=app||x!==d; });
     [].forEach.call(document.querySelectorAll('.tabs button'),function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-d')===d)); });
     /* 아이폰은 지금 주소가 아이콘에 저장될 수 있어서, 바로 넘어가는 주소로 바꿔 둬요 */
-    try{ history.replaceState(null,'',d==='ios'?'?go=1':location.pathname); }catch(e){}
+    try{ history.replaceState(null,'',d==='ios'&&!app?'?go=1':location.pathname); }catch(e){}
   }
+  var sam=/SamsungBrowser/i.test(u), toc=and&&(sam||app)&&!/[?&]nc=1/.test(location.search); $('toc').hidden=!toc; if(toc&&app) app=false; if(toc) dev='toc';
   $('inapp').hidden=!app; document.querySelector('.tabs').hidden=app; show(dev);
-  if(/SamsungBrowser/i.test(u)) $('chr').hidden=true; else if(and&&/Chrome\//.test(u)) $('sam').hidden=true;
+  if(sam) $('chr').hidden=true; else if(and&&/Chrome\//.test(u)) $('sam').hidden=true;
   if(window.GOING){ $('sub').textContent='여는 중이에요. 안 넘어가면 아래 단추를 눌러 주세요.'; }
   if(/[?&]go=1/.test(location.search)&&dev!=='ios'||window.GOING||matchMedia('(display-mode: standalone)').matches||navigator.standalone){ $('open').textContent='열기'; $('open').className='go pri'; }
   document.querySelector('.tabs').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; $('sam').hidden=$('chr').hidden=false; show(b.getAttribute('data-d')); });
-  addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); dp=e; $('one').hidden=false; $('andH').textContent='단추가 안 될 때'; });
-  $('ins').addEventListener('click',function(){ if(!dp) return; var p=dp; dp=null; p.prompt(); p.userChoice.then(function(r){ if(r.outcome!=='accepted'){ $('one').hidden=true; $('andH').textContent='직접 추가하기'; } }); });
+  onDP=function(){ $('one').hidden=false; $('andH').textContent='단추가 안 될 때'; $('wait').hidden=true; }; if(DP) onDP();
+  $('ins').addEventListener('click',function(){ if(!DP) return; var p=DP; DP=null; p.prompt(); p.userChoice.then(function(r){ if(r.outcome!=='accepted'){ $('one').hidden=true; $('andH').textContent='직접 추가하기'; } }); });
+  if(dev==='and'&&!DP&&!sam){ $('wait').hidden=false; setTimeout(function(){ $('wait').hidden=true; },6000); }
   addEventListener('appinstalled',function(){ $('done').hidden=false; $('one').hidden=true; scrollTo(0,0); });
   $('copy').addEventListener('click',function(){ var a=location.origin+location.pathname, ok=function(){ $('copied').textContent='복사했어요. 브라우저 주소창에 붙여 넣어 주세요.'; }, no=function(){ $('copied').textContent='복사가 안 돼요. 이 주소를 직접 적어 주세요: '+a; };
     try{ navigator.clipboard.writeText(a).then(ok,no); }catch(e){ no(); } });
