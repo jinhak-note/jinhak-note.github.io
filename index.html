@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>진학 노트</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#1b3263">
+<meta name="apple-mobile-web-app-title" content="진학 노트">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* 아이콘으로 열면(?go=1) 바로 우리 페이지로. 뒤로 돌아왔을 때는 다시 튕기지 않고 '열기' 단추를 보여줘요 */
+var LIVE='https://script.google.com/macros/s/AKfycbxbchPbeHxDyCSE730PSuOwYnL5rMW4qRFHHtn5SHryYGQ2FsTrX-8-fYoDlKznmus/exec';
+(function(){
+  if(!/[?&]go=1(&|$)/.test(location.search)) return;
+  var k='went', seen=null, t=Date.now();
+  try{ seen=Number(sessionStorage.getItem(k))||0; sessionStorage.setItem(k,String(t)); }catch(e){ seen=0; }
+  var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+  if(nav==='back_forward'||(seen&&t-seen<4000)) return;
+  window.GOING=true; location.replace(LIVE);
+})();
+</script>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#16233c;--sub:#55637a;--line:#d8e0ec;--main:#1f4287;--soft:#e8effb}
+@media(prefers-color-scheme:dark){:root{--bg:#10161f;--card:#1a2330;--ink:#eef3fb;--sub:#a9b6c9;--line:#2f3c4f;--main:#8fb4f5;--soft:#223250}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+header{text-align:center;margin-bottom:20px}
+header img{width:92px;height:92px;border-radius:22px;display:block;margin:0 auto 12px}
+h1{font-size:23px;margin:0;line-height:1.35}
+header p{margin:6px 0 0;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+h2{font-size:18px;margin:0 0 8px}
+button,.go{font:inherit;font-weight:700;display:block;width:100%;min-height:52px;border-radius:13px;border:1px solid var(--main);background:transparent;color:var(--main);padding:12px;text-align:center;text-decoration:none;cursor:pointer}
+.pri{background:#1f4287;border-color:#1f4287;color:#fff}
+:focus-visible{outline:3px solid #f0a92b;outline-offset:2px}
+ol{margin:0;padding-left:22px}li{margin:9px 0}
+.k{display:inline-block;background:var(--soft);border-radius:7px;padding:0 8px;font-weight:700}
+.tabs{display:flex;gap:8px;margin-top:22px}.tabs button{min-height:44px;font-weight:600;padding:8px 4px;font-size:15px;border-color:var(--line);color:var(--sub)}
+.tabs button[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:var(--main)}
+.n{color:var(--sub);font-size:15px;margin:10px 0 0}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}
+svg.i{width:22px;height:22px;vertical-align:-5px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon-192.png" alt=""><h1>진학 노트</h1><p id="sub">홈 화면에 아이콘을 만들어 앱처럼 열어요.</p></header>
+
+<section class="card" id="inapp" hidden><h2>먼저 브라우저로 열어 주세요</h2><p style="margin:0">지금은 카카오톡 같은 앱 안의 화면이라 아이콘을 만들 수 없어요. 화면의 <b>⋮</b> 나 <b>공유 단추</b>에서 <b>다른 브라우저로 열기</b>를 누르거나, 주소를 복사해 브라우저에 붙여 넣어 주세요.</p><p style="margin:14px 0 0"><button type="button" id="copy">이 주소 복사하기</button></p><p class="n" id="copied" role="status"></p></section>
+
+<section class="card" id="done" hidden><h2>설치했어요</h2><p style="margin:0">홈 화면에서 <b>진학 노트</b> 아이콘을 찾아 눌러 보세요. 만들어지는 데 몇 초 걸릴 수 있어요.</p></section>
+
+<section class="card" id="and" hidden>
+  <div id="one" hidden><h2>한 번에 설치하기</h2><button type="button" class="pri" id="ins">설치</button><p class="n">단추가 안 되면 아래 방법으로 해 주세요.</p></div>
+  <h2 id="andH">직접 추가하기</h2>
+  <div id="sam"><b>삼성 인터넷</b><ol><li>화면 아래 <span class="k">≡</span> 를 눌러요.</li><li><span class="k">현재 페이지 추가</span> 를 눌러요.</li><li><span class="k">홈 화면</span> 을 고르고 <span class="k">추가</span> 를 눌러요.</li></ol></div>
+  <div id="chr" style="margin-top:14px"><b>크롬</b><ol><li>오른쪽 위 <span class="k">⋮</span> 를 눌러요.</li><li><span class="k">홈 화면에 추가</span> 를 눌러요.</li><li><span class="k">설치</span> 를 눌러요. ‘바로가기 만들기’가 같이 나오면 <b>설치</b>를 고르세요.</li></ol></div>
+  <p class="n">이미 설치했다면 설치 단추가 안 나와요. 홈 화면을 먼저 확인해 보세요.</p>
+</section>
+
+<section class="card" id="ios" hidden><h2>아이폰·아이패드</h2><ol>
+  <li><b>사파리</b>에서 <b>공유 단추</b> <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="네모에서 화살표가 위로 나온 모양"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> 를 눌러요. 안 보이면 <span class="k">⋯</span> 안에 있어요.</li>
+  <li>아래로 내려서 <span class="k">홈 화면에 추가</span> 를 눌러요.</li>
+  <li>이름을 확인하고 <span class="k">추가</span> 를 눌러요.</li></ol></section>
+
+<section class="card" id="pc" hidden><h2>휴대폰이나 패드에서 열어 주세요</h2><p style="margin:0">아이콘 만들기는 휴대폰과 패드에서 할 수 있어요. 컴퓨터에서는 아래 단추로 바로 여세요.</p></section>
+
+<section class="card"><a class="go" id="open" href="https://script.google.com/macros/s/AKfycbxbchPbeHxDyCSE730PSuOwYnL5rMW4qRFHHtn5SHryYGQ2FsTrX-8-fYoDlKznmus/exec" rel="noopener noreferrer">설치하지 않고 바로 열기</a>
+<details><summary>‘파일을 열 수 없습니다’가 나와요</summary><p class="n">브라우저에 구글 계정이 두 개 넘게 로그인되어 있으면 나올 수 있어요. 주소가 틀린 것이 아니에요.</p><ol><li>다른 브라우저로 열어 보세요. 크롬이면 삼성 인터넷, 사파리면 크롬이에요.</li><li>그래도 나오면 시크릿 창(개인정보 보호 창)으로 열어 보세요.</li><li>계속 안 되면 선생님께 말해 주세요.</li></ol></details>
+<details><summary>여럿이 쓰는 패드예요</summary><p class="n">다 본 뒤에는 꼭 로그아웃해 주세요. 아이콘은 바로가기라서 성적이 기기에 저장되지는 않아요.</p></details></section>
+
+<div class="tabs" role="group" aria-label="기기 고르기"><button type="button" data-d="and">갤럭시</button><button type="button" data-d="ios">아이폰·아이패드</button></div>
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);}, u=navigator.userAgent||'', dp=null;
+  var ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1), and=/Android/i.test(u);
+  var app=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(|Line\/|DaumApps|everytimeApp|; wv\)/i.test(u);
+  var dev=ios?'ios':and?'and':'pc';
+  function show(d){
+    ['and','ios','pc'].forEach(function(x){ $(x).hidden=app||x!==d; });
+    [].forEach.call(document.querySelectorAll('.tabs button'),function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-d')===d)); });
+    /* 아이폰은 지금 주소가 아이콘에 저장될 수 있어서, 바로 넘어가는 주소로 바꿔 둬요 */
+    try{ history.replaceState(null,'',d==='ios'?'?go=1':location.pathname); }catch(e){}
+  }
+  $('inapp').hidden=!app; document.querySelector('.tabs').hidden=app; show(dev);
+  if(/SamsungBrowser/i.test(u)) $('chr').hidden=true; else if(and&&/Chrome\//.test(u)) $('sam').hidden=true;
+  if(window.GOING){ $('sub').textContent='여는 중이에요. 안 넘어가면 아래 단추를 눌러 주세요.'; }
+  if(/[?&]go=1/.test(location.search)&&dev!=='ios'||window.GOING||matchMedia('(display-mode: standalone)').matches||navigator.standalone){ $('open').textContent='열기'; $('open').className='go pri'; }
+  document.querySelector('.tabs').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; $('sam').hidden=$('chr').hidden=false; show(b.getAttribute('data-d')); });
+  addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); dp=e; $('one').hidden=false; $('andH').textContent='단추가 안 될 때'; });
+  $('ins').addEventListener('click',function(){ if(!dp) return; var p=dp; dp=null; p.prompt(); p.userChoice.then(function(r){ if(r.outcome!=='accepted'){ $('one').hidden=true; $('andH').textContent='직접 추가하기'; } }); });
+  addEventListener('appinstalled',function(){ $('done').hidden=false; $('one').hidden=true; scrollTo(0,0); });
+  $('copy').addEventListener('click',function(){ var a=location.origin+location.pathname, ok=function(){ $('copied').textContent='복사했어요. 브라우저 주소창에 붙여 넣어 주세요.'; }, no=function(){ $('copied').textContent='복사가 안 돼요. 이 주소를 직접 적어 주세요: '+a; };
+    try{ navigator.clipboard.writeText(a).then(ok,no); }catch(e){ no(); } });
+})();
+</script>
+<noscript><p style="text-align:center;padding:0 18px 40px"><a href="https://script.google.com/macros/s/AKfycbxbchPbeHxDyCSE730PSuOwYnL5rMW4qRFHHtn5SHryYGQ2FsTrX-8-fYoDlKznmus/exec">여기를 눌러 열어 주세요</a></p></noscript>
+</body>
+</html>
